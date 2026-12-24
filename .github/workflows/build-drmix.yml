@@ -1,0 +1,67 @@
+name: Build DR MIX (Windows EXE & Android APK)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  generate-logos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/generate-logos.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dr-mix-branding-assets
+          path: assets/generated/
+
+  build-windows-exe:
+    needs: generate-logos
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dr-mix-branding-assets
+          path: assets/generated/
+      - name: Configure CMake (JUCE 8 + ASIO + VST3 + Maono PSS22)
+        run: |
+          cmake -B build -S native/windows-android \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DDRMIX_ENABLE_ASIO=ON \
+            -DDRMIX_ENABLE_VST3_HOST=ON \
+            -DDRMIX_INTEGRATE_MAONO_PSS22=ON
+      - name: Build DR_MIX.exe
+        run: cmake --build build --config Release --target DR_MIX
+      - name: Package Installer (Inno Setup -> DR_MIX_Setup.exe)
+        run: iscc native/windows-android/installer/dr_mix_setup.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DR_MIX_Setup.exe
+          path: build/installer/DR_MIX_Setup.exe
+
+  build-android-apk:
+    needs: generate-logos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: dr-mix-branding-assets
+          path: native/windows-android/android/app/src/main/res/
+      - name: Build Android Release APK (AAudio / Oboe)
+        working-directory: native/windows-android/android
+        run: ./gradlew assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-release.apk
+          path: native/windows-android/android/app/build/outputs/apk/release/app-release.apk

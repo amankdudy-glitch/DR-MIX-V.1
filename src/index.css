@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --dayak-red: #b91c1c;
+    --dayak-gold: #d97706;
+    --dayak-jade: #15803d;
+    --dayak-ebony: #181a1f;
+    --dayak-bone: #f2efe9;
+  }
+
+  html, body, #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Studio One 7 crisp custom scrollbars */
+.console-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 6px;
+}
+.console-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark .console-scroll::-webkit-scrollbar-thumb {
+  background: #3d414a;
+  border-radius: 3px;
+}
+.console-scroll::-webkit-scrollbar-thumb {
+  background: #b8b3a8;
+  border-radius: 3px;
+}
+.console-scroll::-webkit-scrollbar-thumb:hover {
+  background: #d97706;
+}
+
+/* Subtle metallic fader cap sheen matching Studio One 7 */
+.fader-cap-light {
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 35%, #94a3b8 49%, #475569 51%, #cbd5e1 65%, #e2e8f0 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.fader-cap-blue {
+  background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 32%, #1d4ed8 49%, #1e3a8a 51%, #3b82f6 68%, #60a5fa 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.fader-cap-gold {
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 32%, #92400e 49%, #78350f 51%, #d97706 68%, #fbbf24 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.fader-cap-red {
+  background: linear-gradient(180deg, #fca5a5 0%, #ef4444 32%, #991b1b 49%, #7f1d1d 51%, #dc2626 68%, #f87171 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Custom vertical range fader fallback */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #374151;
+}
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  margin-top: -5px;
+  background: #d97706;
+  border: 1px solid #fef3c7;
+}

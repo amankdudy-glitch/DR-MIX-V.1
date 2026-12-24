@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="22" fill="#16181d"/>
+  <rect x="4" y="4" width="120" height="120" rx="18" fill="none" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M12 66 L25 46 L31 82 L37 54 L42 74 L48 66 L84 66" stroke="#22c55e" stroke-opacity="0.6" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="16" y="79" font-family="Arial,sans-serif" font-weight="800" font-size="48" fill="#f5f2eb">DR</text>
+  <rect x="95" y="28" width="9" height="72" rx="4.5" fill="#333842"/>
+  <rect x="95" y="56" width="9" height="44" rx="4.5" fill="#f59e0b"/>
+  <rect x="86" y="46" width="27" height="16" rx="3" fill="#f5f2eb"/>
+  <rect x="10" y="108" width="108" height="8" rx="4" fill="#b91c1c"/>
+  <path d="M18 112 L28 108 L38 112 L48 108 L58 112 L68 108 L78 112 L88 108 L98 112 L108 108" stroke="#f59e0b" stroke-width="2" fill="none"/>
+  <text x="18" y="101" font-family="monospace" font-weight="700" font-size="11" letter-spacing="4" fill="#f59e0b">MIX</text>
+</svg>

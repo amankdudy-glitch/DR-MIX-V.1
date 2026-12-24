@@ -1,0 +1,6 @@
+{
+  "name": "DR MIX",
+  "description": "Professional cross-platform digital audio mixer console inspired by Studio One 7 with Dayak ornamental motifs, bilingual EN/ID UI, live DSP effects, YouTube LUFS/Limiter mastering, Maono PSS22 & ASIO4ALL routing, and native Windows/Android CI/CD blueprints.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
